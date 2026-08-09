@@ -2,8 +2,7 @@
 
 A production-ready marketing site for **Hey Mr Smile**, a fictional creative
 studio brand. Built with Next.js (App Router), TypeScript, Tailwind CSS,
-Framer Motion, GSAP/ScrollTrigger, Lenis smooth scroll, React Hook Form and
-Zod.
+Framer Motion, React Hook Form and Zod.
 
 The visual language (editorial serif type, generous whitespace,
 asymmetrical portfolio grid, masked hover states, full-screen mobile nav,
@@ -14,17 +13,21 @@ to this project.
 ## Installation
 
 ```bash
-npm install
+npm ci
 ```
 
 Requires Node.js 20+.
+
+Use `npm install` only when intentionally changing dependencies. For a clean
+checkout or CI, `npm ci` reproduces the exact versions in `package-lock.json`.
 
 ## Development commands
 
 ```bash
 npm run dev      # start the dev server at http://localhost:3000
 npm run lint     # run ESLint
-npx tsc --noEmit # type-check
+npm run typecheck # type-check
+npm run check    # run lint and type-check together
 ```
 
 ## Production build
@@ -37,6 +40,26 @@ npm run start    # serve the production build locally
 `npm run build` statically generates every route, including all `/work/[slug]`,
 `/prints/[id]` and `/journal/[slug]` pages, `sitemap.xml`, `robots.txt`, the web
 manifest and a generated Open Graph image.
+
+## GitHub workflow
+
+The repository includes a GitHub Actions workflow at
+`.github/workflows/ci.yml`. Every pull request and push to `main` installs the
+locked dependencies, runs lint and type-checking, and verifies a production
+build.
+
+Before the first push from a new computer, authenticate GitHub and confirm the
+remote:
+
+```bash
+gh auth login
+git remote -v
+git push -u origin main
+```
+
+Local secrets belong in `.env.local`, which is ignored by Git. Copy
+`.env.example` when an external email provider is connected, and never commit
+real API keys.
 
 ## Editing content
 
@@ -156,6 +179,6 @@ src/
 - Skip-to-content link, semantic landmarks, keyboard-accessible nav and
   mobile menu (focus trap, Escape to close, body scroll lock)
 - All motion respects `prefers-reduced-motion`
-- Lenis smooth scroll and the custom cursor are disabled automatically for
-  reduced-motion users / touch devices
+- Native smooth scrolling is enabled only when reduced motion is not requested
+- The mobile menu and project lightbox are loaded only when first opened
 - Images use `next/image` with explicit dimensions to avoid layout shift

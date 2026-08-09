@@ -1,11 +1,16 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import type { Project } from "@/data/site-content";
 import { ProjectCard } from "./ProjectCard";
-import { Lightbox } from "./Lightbox";
 import { cn } from "@/lib/utils";
+
+const Lightbox = dynamic(
+  () => import("./Lightbox").then((module) => module.Lightbox),
+  { ssr: false }
+);
 
 const SPAN_CLASS: Record<Project["ratio"], string> = {
   wide: "sm:col-span-2 lg:col-span-6",
@@ -23,6 +28,7 @@ export function ProjectGrid({
 }) {
   const [hovered, setHovered] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxLoaded, setLightboxLoaded] = useState(false);
   const cursorX = useMotionValue(0);
   const cursorY = useMotionValue(0);
   const springX = useSpring(cursorX, { stiffness: 300, damping: 30, mass: 0.4 });
@@ -55,11 +61,14 @@ export function ProjectGrid({
           <ProjectCard
             key={project.slug}
             project={project}
-            priority={i < 2}
+            priority={i === 0}
             className={SPAN_CLASS[project.ratio]}
             onPointerEnter={() => setHovered(true)}
             onPointerLeave={() => setHovered(false)}
-            onOpenLightbox={() => setLightboxIndex(i)}
+            onOpenLightbox={() => {
+              setLightboxLoaded(true);
+              setLightboxIndex(i);
+            }}
           />
         ))}
       </div>
@@ -80,12 +89,14 @@ export function ProjectGrid({
         Zoom
       </motion.div>
 
-      <Lightbox
-        projects={projects}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onNavigate={handleNavigate}
-      />
+      {lightboxLoaded && (
+        <Lightbox
+          projects={projects}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onNavigate={handleNavigate}
+        />
+      )}
     </div>
   );
 }

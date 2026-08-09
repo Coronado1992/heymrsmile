@@ -1,17 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { nav } from "@/data/site-content";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
-import { MobileMenu } from "./MobileMenu";
+
+const MobileMenu = dynamic(
+  () => import("./MobileMenu").then((module) => module.MobileMenu),
+  { ssr: false }
+);
 
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuLoaded, setMenuLoaded] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
 
   if (pathname !== menuPathname) {
@@ -77,7 +83,10 @@ export function Header() {
             <ThemeToggle className="hidden sm:flex" />
             <button
               type="button"
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={() => {
+                setMenuLoaded(true);
+                setMenuOpen((value) => !value);
+              }}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -98,7 +107,13 @@ export function Header() {
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
+      {menuLoaded && (
+        <MobileMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          pathname={pathname}
+        />
+      )}
     </>
   );
 }

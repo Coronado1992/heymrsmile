@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import { Trocchi, Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, themeInitScript } from "@/components/ThemeProvider";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { PageTransition } from "@/components/PageTransition";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { company, seoDefaults } from "@/data/site-content";
@@ -83,13 +81,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <ThemeProvider>
-          <SmoothScrollProvider>
-            <Header />
-            <main id="main-content" className="flex-1">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <Footer />
-          </SmoothScrollProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

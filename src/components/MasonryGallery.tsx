@@ -11,7 +11,7 @@ import type { Project } from "@/data/site-content";
 export function MasonryGallery({ projects }: { projects: Project[] }) {
   return (
     <div className="gallery">
-      {projects.map((project, i) => (
+      {projects.map((project) => (
         <Link
           key={project.slug}
           href={`/work/${project.slug}`}
@@ -24,7 +24,6 @@ export function MasonryGallery({ projects }: { projects: Project[] }) {
             width={project.cover.width}
             height={project.cover.height}
             sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"
-            priority={i < 3}
           />
         </Link>
       ))}

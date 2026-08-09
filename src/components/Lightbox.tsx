@@ -123,9 +123,8 @@ export function Lightbox({ projects, index, onClose, onNavigate }: LightboxProps
                 alt={project.cover.alt}
                 width={project.cover.width}
                 height={project.cover.height}
-                quality={95}
+                quality={85}
                 sizes="92vw"
-                priority
                 className="h-auto max-h-[78vh] w-auto max-w-[92vw] rounded-sm object-contain"
               />
             </motion.div>
